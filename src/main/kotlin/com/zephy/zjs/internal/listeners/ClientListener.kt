@@ -4,7 +4,7 @@ import com.zephy.zjs.ZJS
 import com.zephy.zjs.api.client.Client
 import com.zephy.zjs.api.entity.ZBlockEntity
 import com.zephy.zjs.api.entity.ZEntity
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import com.zephy.zjs.api.triggers.CancellableEvent
 import com.zephy.zjs.api.triggers.ChatTrigger
 import com.zephy.zjs.api.triggers.TriggerType
@@ -33,10 +33,7 @@ object ClientListener : Initializer {
     private var ticksPassed: Int = 0
     val chatHistory = mutableListOf<TextComponent>()
     val actionBarHistory = mutableListOf<TextComponent>()
-    private val tasks = mutableListOf<Task>()
     private lateinit var packetContext: Context
-
-    class Task(var delay: Int, val callback: () -> Unit)
 
     override fun init() {
         packetContext = JSContextFactory.enterContext()
@@ -50,15 +47,6 @@ object ClientListener : Initializer {
         }
 
         ClientTickEvents.START_CLIENT_TICK.register {
-            synchronized(tasks) {
-                tasks.removeAll {
-                    if (it.delay-- <= 0) {
-                        Client.getMinecraft().submit(it.callback)
-                        true
-                    } else false
-                }
-            }
-
             if (World.isLoaded() && World.toMC()?.tickRateManager()?.runsNormally() == true) {
                 TriggerType.TICK.triggerAll(ticksPassed)
                 ticksPassed++
@@ -151,12 +139,6 @@ object ClientListener : Initializer {
             RenderUtils.withMatrix(UMatrixStack(stack).toMC(), partialTicks) {
                 TriggerType.RENDER_BLOCK_ENTITY.triggerAll(ZBlockEntity(blockEntity), partialTicks, ci)
             }
-        }
-    }
-
-    fun addTask(delay: Int, callback: () -> Unit) {
-        synchronized(tasks) {
-            tasks.add(Task(delay, callback))
         }
     }
 

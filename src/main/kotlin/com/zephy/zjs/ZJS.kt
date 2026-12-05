@@ -14,6 +14,10 @@ import com.zephy.zjs.internal.engine.module.ModuleManager
 import com.zephy.zjs.internal.utils.Initializer
 import kotlinx.serialization.json.Json
 import net.fabricmc.api.ClientModInitializer
+import org.mozilla.javascript.Context
+import org.mozilla.javascript.NativeObject
+import org.mozilla.javascript.ScriptRuntime
+import org.zephy.zcore.TextComponent
 import org.zephy.zrenderlib.ZRenderLib
 import java.io.File
 import java.net.URI
@@ -24,11 +28,35 @@ class ZJS : ClientModInitializer {
     override fun onInitializeClient() {
         Client.referenceSystemTime = System.nanoTime()
         Initializer.initializers.forEach(Initializer::init)
+        registerTextComponentBridges()
 
         Runtime.getRuntime().addShutdownHook(Thread {
             TriggerType.GAME_UNLOAD.triggerAll()
             Console.close()
         })
+    }
+
+    private fun registerTextComponentBridges() {
+        TextComponent.scriptBridge = object : TextComponent.ScriptBridge {
+            override fun newObject(values: Map<String, Any?>): Any {
+                val cx = Context.getContext()
+                return cx.newObject(cx.topCallScope).also { fill(it, values) }
+            }
+
+            override fun areEqual(a: Any?, b: Any?): Boolean = ScriptRuntime.eq(a, b)
+
+            private fun fill(target: NativeObject, values: Map<*, *>) {
+                for ((key, value) in values) {
+                    val converted = if (value is Map<*, *>) NativeObject().also { fill(it, value) } else value
+                    target.put(key.toString(), target, converted)
+                }
+            }
+        }
+        TextComponent.chatBridge = object : TextComponent.ChatBridge {
+            override fun sendWithId(message: TextComponent) = ChatLib.sendMessageWithId(message)
+            override fun edit(message: TextComponent, newText: TextComponent) = ChatLib.editChat(message, newText)
+            override fun delete(message: TextComponent) = ChatLib.deleteChat(message)
+        }
     }
 
     companion object {

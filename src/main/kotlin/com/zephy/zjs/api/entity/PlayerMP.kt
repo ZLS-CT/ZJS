@@ -1,7 +1,7 @@
 package com.zephy.zjs.api.entity
 
 import com.zephy.zjs.api.client.Client
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import net.minecraft.client.multiplayer.PlayerInfo
 import net.minecraft.world.entity.player.Player
 import net.minecraft.network.chat.Component

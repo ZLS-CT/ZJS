@@ -1,6 +1,6 @@
 package com.zephy.zjs.api.triggers
 
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import org.mozilla.javascript.regexp.NativeRegExp
 
 class ChatTrigger(method: Any, type: ITriggerType) : Trigger(method, type) {

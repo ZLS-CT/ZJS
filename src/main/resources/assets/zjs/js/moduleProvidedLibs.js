@@ -92,7 +92,7 @@
     loadClass("com.zephy.zjs.api.inventory.ZSlot");
 
     loadClass("com.zephy.zjs.api.message.ChatLib");
-    loadClass("com.zephy.zjs.api.message.TextComponent");
+    loadClass("org.zephy.zcore.TextComponent");
 
     loadClass("com.zephy.zjs.api.render.Gui");
     loadClass("com.zephy.zjs.api.render.Text");
@@ -120,6 +120,14 @@
     loadClass("org.zephy.zrenderlib.VertexFormat");
     loadClass("org.zephy.zrenderlib.WorldRenderer");
     loadClass("org.zephy.zrenderlib.ZRenderLib");
+
+    loadClass("org.zephy.zcore.ZCore", "ZCoreKt");
+    loadClass("org.zephy.zcore.ItemUtils", "ZItemUtils");
+    loadClass("org.zephy.zcore.TextUtils", "ZTextUtils");
+    loadClass("org.zephy.zcore.LRUCacheMap", "ZLRUCacheMap");
+
+    loadClass("org.zephy.znbt.ZNBT");
+    loadClass("org.zephy.zlore.ZLore");
 
     // For module authors to use with custom triggers
     loadClass("com.zephy.zjs.api.triggers.CancellableEvent");

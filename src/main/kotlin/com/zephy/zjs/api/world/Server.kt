@@ -2,7 +2,7 @@ package com.zephy.zjs.api.world
 
 import com.zephy.zjs.api.client.Client
 import com.zephy.zjs.api.client.ZPlayer
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 
 object Server {
     @JvmStatic

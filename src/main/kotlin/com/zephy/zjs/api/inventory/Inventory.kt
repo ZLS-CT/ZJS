@@ -1,6 +1,6 @@
 package com.zephy.zjs.api.inventory
 
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.world.Container
 import net.minecraft.world.Nameable

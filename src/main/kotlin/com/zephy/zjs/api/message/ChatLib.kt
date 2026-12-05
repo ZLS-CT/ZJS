@@ -1,5 +1,7 @@
 package com.zephy.zjs.api.message
 
+import org.zephy.zcore.TextComponent
+import org.zephy.zcore.TextUtils
 import com.zephy.zjs.api.client.Client
 import com.zephy.zjs.api.client.Settings
 import com.zephy.zjs.internal.listeners.ClientListener
@@ -77,7 +79,7 @@ object ChatLib {
      */
     @JvmStatic
     fun addColor(message: String?): String {
-        return RenderUtils.addColor(message)
+        return TextUtils.addColor(message)
     }
 
     /**
@@ -150,7 +152,7 @@ object ChatLib {
      * @return the unformatted string
      */
     @JvmStatic
-    fun removeFormatting(text: String): String = text.replace("[\u00a7&][0-9a-fk-or]".toRegex(), "")
+    fun removeFormatting(text: String): String = TextUtils.removeFormatting(text)
 
     /**
      * Replaces Minecraft formatted text with normal formatted text

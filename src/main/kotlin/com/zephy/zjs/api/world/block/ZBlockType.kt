@@ -3,7 +3,7 @@ package com.zephy.zjs.api.world.block
 import com.zephy.zjs.api.ZWrapper
 import com.zephy.zjs.api.inventory.ZItem
 import com.zephy.zjs.api.inventory.ItemType
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import com.zephy.zjs.internal.utils.toIdentifier
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.Item

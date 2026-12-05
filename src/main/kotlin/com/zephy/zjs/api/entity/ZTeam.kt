@@ -1,7 +1,7 @@
 package com.zephy.zjs.api.entity
 
 import com.zephy.zjs.api.ZWrapper
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import com.zephy.zjs.internal.utils.toChatFormatting
 import com.zephy.zjs.internal.utils.toLegacyFormatting
 import net.minecraft.ChatFormatting

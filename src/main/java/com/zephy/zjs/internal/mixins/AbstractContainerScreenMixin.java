@@ -1,7 +1,7 @@
 package com.zephy.zjs.internal.mixins;
 
 import com.zephy.zjs.api.inventory.ZItem;
-import com.zephy.zjs.api.message.TextComponent;
+import org.zephy.zcore.TextComponent;
 import com.zephy.zjs.api.triggers.TriggerType;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -60,7 +60,7 @@ public class AbstractContainerScreenMixin extends Screen {
         TriggerType.ITEM_TOOLTIP.triggerAll(
             getTooltipFromItem(Objects.requireNonNull(minecraft), stack)
                 .stream()
-                .map(TextComponent::new)
+                .map(line -> new TextComponent(line))
                 .toList(),
             ZItem.fromMC(stack),
             ci

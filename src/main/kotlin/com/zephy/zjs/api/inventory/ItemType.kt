@@ -1,7 +1,7 @@
 package com.zephy.zjs.api.inventory
 
 import com.zephy.zjs.api.ZWrapper
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import com.zephy.zjs.api.world.block.ZBlockType
 import com.zephy.zjs.internal.utils.toIdentifier
 import net.minecraft.world.item.Items

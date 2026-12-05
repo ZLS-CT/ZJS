@@ -84,7 +84,7 @@ private val providedTypes = mutableMapOf(
     "ZSlot" to "com.zephy.zjs.api.inventory.ZSlot",
 
     "ChatLib" to "com.zephy.zjs.api.message.ChatLib",
-    "TextComponent" to "com.zephy.zjs.api.message.TextComponent",
+    "TextComponent" to "org.zephy.zcore.TextComponent",
 
     "Gui" to "com.zephy.zjs.api.render.Gui",
     "Text" to "com.zephy.zjs.api.render.Text",
@@ -112,6 +112,14 @@ private val providedTypes = mutableMapOf(
     "VertexFormat" to "org.zephy.zrenderlib.VertexFormat",
     "WorldRenderer" to "org.zephy.zrenderlib.WorldRenderer",
     "ZRenderLib" to "org.zephy.zrenderlib.ZRenderLib",
+
+    "ZCoreKt" to "org.zephy.zcore.ZCore",
+    "ZItemUtils" to "org.zephy.zcore.ItemUtils",
+    "ZTextUtils" to "org.zephy.zcore.TextUtils",
+    "ZLRUCacheMap" to "org.zephy.zcore.LRUCacheMap",
+
+    "ZNBT" to "org.zephy.znbt.ZNBT",
+    "ZLore" to "org.zephy.zlore.ZLore",
 
     "CancellableEvent" to "com.zephy.zjs.api.triggers.CancellableEvent",
     "ChatTrigger" to "com.zephy.zjs.api.triggers.ChatTrigger",

@@ -6,7 +6,7 @@ import com.zephy.zjs.api.entity.PlayerMP
 import com.zephy.zjs.api.entity.ZTeam
 import com.zephy.zjs.api.inventory.Inventory
 import com.zephy.zjs.api.inventory.ZItem
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import com.zephy.zjs.api.world.Scoreboard
 import com.zephy.zjs.api.world.World
 import com.zephy.zjs.api.world.block.BlockFace

@@ -1,7 +1,8 @@
 package com.zephy.zjs.api.client
 
 import com.zephy.zjs.api.inventory.ZSlot
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
+import org.zephy.zcore.ZCore
 import com.zephy.zjs.api.world.World
 import com.zephy.zjs.internal.listeners.ClientListener
 import com.zephy.zjs.internal.mixins.ChatScreenAccessor
@@ -47,7 +48,7 @@ object Client {
      * @return The Minecraft object
      */
     @JvmStatic
-    fun getMinecraft(): Minecraft = Minecraft.getInstance()
+    fun getMinecraft(): Minecraft = ZCore.getMinecraft()
 
     /**
      * Gets Minecraft's NetHandlerPlayClient object
@@ -69,29 +70,10 @@ object Client {
     @JvmStatic
     @JvmOverloads
     fun scheduleTask(delay: Int = 0, callback: () -> Unit) {
-        ClientListener.addTask(delay, callback)
+        ZCore.scheduleTask(delay, callback)
     }
 
-    fun <T> synchronizedTask(task: () -> T): T {
-        val mc = getMinecraft()
-        if (mc.isSameThread) {
-            return task()
-        }
-
-        val latch = java.util.concurrent.CountDownLatch(1)
-        var result: T? = null
-
-        mc.execute {
-            try {
-                result = task()
-            } finally {
-                latch.countDown()
-            }
-        }
-
-        latch.await()
-        return result!!
-    }
+    fun <T> synchronizedTask(task: () -> T): T = ZCore.synchronizedTask(task)
 
     /**
      * Quits the client back to the main menu.
@@ -195,7 +177,7 @@ object Client {
     fun getSystemTime(): Long = (System.nanoTime() - referenceSystemTime) / 1_000_000
 
     @JvmStatic
-    fun getTime(): Long = System.nanoTime() / 1_000_000
+    fun getTime(): Long = ZCore.getTime()
 
     @JvmStatic
     fun getMouseX() = getMinecraft().mouseHandler.xpos() * getMinecraft().window.guiScaledWidth / max(1, getMinecraft().window.guiScaledWidth)

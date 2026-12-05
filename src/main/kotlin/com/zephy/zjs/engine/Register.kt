@@ -147,7 +147,7 @@ object Register {
      * the changes to take effect.
      *
      * Passes through three arguments:
-     * - A list of [com.zephy.zjs.api.message.TextComponent] objects to modify.
+     * - A list of [org.zephy.zcore.TextComponent] objects to modify.
      * - The [com.zephy.zjs.api.inventory.ZItem] that this lore is attached to.
      * - The cancellable event.
      *

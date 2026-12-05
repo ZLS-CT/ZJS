@@ -3,7 +3,8 @@ package com.zephy.zjs.api.inventory
 import com.zephy.zjs.api.ZWrapper
 import com.zephy.zjs.api.client.Client
 import com.zephy.zjs.api.client.ZPlayer
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.ItemUtils
+import org.zephy.zcore.TextComponent
 import com.zephy.zjs.api.world.World
 import com.zephy.zjs.internal.Skippable
 import com.zephy.zjs.internal.TooltipOverridable
@@ -45,7 +46,7 @@ class ZItem(override val mcValue: ItemStack) : ZWrapper<ItemStack> {
 
     fun getDamage() = mcValue.damageValue
 
-    fun getName(): String = TextComponent(mcValue.hoverName).formattedText
+    fun getName(): String = ItemUtils.getItemStackName(mcValue).formattedText
 
     fun setName(name: TextComponent?) = apply {
         mcValue.set(DataComponents.CUSTOM_NAME, name)

@@ -1,7 +1,7 @@
 package com.zephy.zjs.api.entity
 
 import com.zephy.zjs.api.ZWrapper
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import com.zephy.zjs.api.world.ZChunk
 import com.zephy.zjs.api.world.block.ZBlockPos
 import net.minecraft.world.entity.player.Player

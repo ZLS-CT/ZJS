@@ -39,3 +39,27 @@ includeBuild("../ZRenderLib") {
         }
     }
 }
+
+includeBuild("../ZCore") {
+    dependencySubstitution {
+        versionList.forEach { version ->
+            substitute(module("org.zephy.zcore:$version")).using(project(":$version"))
+        }
+    }
+}
+
+includeBuild("../ZNBT") {
+    dependencySubstitution {
+        versionList.forEach { version ->
+            substitute(module("org.zephy.znbt:$version")).using(project(":$version"))
+        }
+    }
+}
+
+includeBuild("../ZLore") {
+    dependencySubstitution {
+        versionList.forEach { version ->
+            substitute(module("org.zephy.zlore:$version")).using(project(":$version"))
+        }
+    }
+}

@@ -3,7 +3,7 @@ package com.zephy.zjs.api.world
 import com.zephy.zjs.api.BasicState
 import com.zephy.zjs.api.ZWrapper
 import com.zephy.zjs.api.entity.ZTeam
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import com.zephy.zjs.internal.mixins.`Scoreboard$1Accessor`
 import com.zephy.zjs.internal.utils.asMixin
 import net.minecraft.world.scores.ScoreAccess

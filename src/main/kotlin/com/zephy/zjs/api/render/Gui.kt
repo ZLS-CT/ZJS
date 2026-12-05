@@ -1,7 +1,7 @@
 package com.zephy.zjs.api.render
 
 import com.zephy.zjs.api.client.Client
-import com.zephy.zjs.api.message.TextComponent
+import org.zephy.zcore.TextComponent
 import com.zephy.zjs.api.triggers.RegularTrigger
 import com.zephy.zjs.api.triggers.TriggerType
 import com.zephy.zjs.internal.mixins.AbstractWidgetAccessor
